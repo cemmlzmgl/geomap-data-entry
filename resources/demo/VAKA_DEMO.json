@@ -1,0 +1,82 @@
+{
+  "surum": "1.0",
+  "vaka_kimligi": "VAKA_DEMO",
+  "kaynaklar": {
+    "tiff_dosya_adi": "ornek_plan.tif",
+    "xlsx_dosya_adi": "ornek_veri.xlsx"
+  },
+  "bina": {
+    "Ada_No_Tiff": { "deger": 122, "kaynak": "tiff", "durum": "belirtilmis" },
+    "Parsel_No_Tiff": { "deger": 6, "kaynak": "tiff", "durum": "belirtilmis" },
+    "Ada_No_Xlsx": { "deger": 122, "kaynak": "xlsx", "durum": "belirtilmis" },
+    "Parsel_No_Xlsx": { "deger": 6, "kaynak": "xlsx", "durum": "belirtilmis" },
+    "DosyadepoRef_Xlsx": { "deger": 97410069, "kaynak": "xlsx", "durum": "belirtilmis" },
+    "Bina_Cati_Kotu_Tiff": { "deger": "12.40", "kaynak": "tiff", "durum": "belirtilmis" },
+    "Proje_Onay_Tarihi_Xlsx": { "deger": "28.09.2018", "kaynak": "xlsx", "durum": "belirtilmis" },
+    "Asansor_Sayisi_Tiff": { "deger": 0, "kaynak": "varsayilan", "durum": "cizimde_belirtilmemis" }
+  },
+  "katlar": [
+    {
+      "kat_no": "B1",
+      "Kat_Tiff": { "deger": "BODRUM 1", "kaynak": "tiff", "durum": "belirtilmis" },
+      "Kat_Xlsx": { "deger": "1", "kaynak": "xlsx", "durum": "belirtilmis" },
+      "Scale_X_Tiff": { "deger": "1/50", "kaynak": "tiff", "durum": "belirtilmis" },
+      "Scale_Y_Tiff": { "deger": "1/50", "kaynak": "tiff", "durum": "belirtilmis" },
+      "Scale_Y_Olculen_Tiff": { "deger": "1/50", "kaynak": "tiff", "durum": "belirtilmis" },
+      "Kat_No_Tiff": { "deger": "B1", "kaynak": "tiff", "durum": "belirtilmis" },
+      "Kat_Taban_Kotu_Tiff": { "deger": "-3.20", "kaynak": "tiff", "durum": "belirtilmis" },
+      "Kat_Tavan_Kotu_Tiff": { "deger": "0.00", "kaynak": "tiff", "durum": "belirtilmis" },
+      "bagimsiz_bolumler": [
+        {
+          "bagimsiz_bolum_no": 1,
+          "Bagimsiz_Bolum_No_Tiff": { "deger": 1, "kaynak": "tiff", "durum": "belirtilmis" },
+          "Bagimsiz_Bolum_No_Xlsx": { "deger": 1, "kaynak": "xlsx", "durum": "belirtilmis" },
+          "Bagimsiz_Bolum_Brut_Alan_Tiff": { "deger": "92.00", "kaynak": "tiff", "durum": "belirtilmis" },
+          "Bagimsiz_Bolum_Net_Alan_Tiff": { "deger": "82.50", "kaynak": "tiff", "durum": "belirtilmis" },
+          "odalar": [
+            {
+              "oda_no": 1,
+              "Oda_Adi_Tiff": { "deger": "Salon", "kaynak": "tiff", "durum": "belirtilmis" },
+              "Oda_Alani_Tiff": { "deger": "24.50", "kaynak": "tiff", "durum": "belirtilmis" }
+            }
+          ],
+          "pencereler": [
+            {
+              "pencere_no": 1,
+              "Pencere_Tipi_Tiff": { "deger": "Normal", "kaynak": "manuel", "durum": "belirtilmis" },
+              "Pencere_Yuksekligi_Tiff": { "deger": "130 cm", "kaynak": "varsayilan", "durum": "cizimde_belirtilmemis" },
+              "Pencere_Zeminden_Yukseklik_Tiff": { "deger": "50 cm", "kaynak": "varsayilan", "durum": "cizimde_belirtilmemis" }
+            }
+          ],
+          "kapilar": [
+            {
+              "kapi_no": 1,
+              "Kapi_Yuksekligi_Tiff": { "deger": "210 cm", "kaynak": "varsayilan", "durum": "cizimde_belirtilmemis" },
+              "Kapi_Genisligi_Tiff": { "deger": "90 cm", "kaynak": "varsayilan", "durum": "cizimde_belirtilmemis" }
+            }
+          ],
+          "balkonlar": [
+            {
+              "balkon_no": 1,
+              "Balkon_M2_Tiff": { "deger": "6.20", "kaynak": "tiff", "durum": "belirtilmis" },
+              "Balkon_Yuksekligi_Tiff": { "deger": "110 cm", "kaynak": "varsayilan", "durum": "cizimde_belirtilmemis" }
+            }
+          ]
+        }
+      ],
+      "ortak_alanlar": [
+        {
+          "ortak_alan_no": 1,
+          "Bagimsiz_Bolum_Ortak_Alan_No_Tiff": { "deger": 1, "kaynak": "tiff", "durum": "belirtilmis" },
+          "pencereler": [],
+          "kapilar": [
+            {
+              "kapi_no": 1,
+              "Kapi_Yuksekligi_Tiff": { "deger": "210 cm", "kaynak": "varsayilan", "durum": "cizimde_belirtilmemis" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

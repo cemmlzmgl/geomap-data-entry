@@ -1,0 +1,49 @@
+{
+  "name": "geomap-data-entry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yerel, gizlilik odaklı GeoMap bina etiketleme uygulaması",
+  "main": "./out/main/main.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "build:dir": "electron-vite build && electron-builder --dir",
+    "generate-schema": "tsx scripts/generate-schema.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "exceljs": "^4.4.0",
+    "immer": "^10.1.1",
+    "openseadragon": "^6.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^3.0.0",
+    "playwright-core": "^1.62.1",
+    "sharp": "^0.35.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.2"
+  },
+  "build": {
+    "appId": "com.geomap.dataentry",
+    "productName": "GeoMap Veri Girişi",
+    "directories": { "output": "release" },
+    "files": ["out/**/*"],
+    "extraResources": [{ "from": "resources", "to": "resources" }],
+    "asarUnpack": ["**/node_modules/sharp/**", "**/node_modules/@img/**"]
+  }
+}

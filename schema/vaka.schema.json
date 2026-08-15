@@ -1,0 +1,2330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geomap.local/schema/vaka.schema.json",
+  "title": "GeoMap Bina Etiket Belgesi",
+  "type": "object",
+  "$defs": {
+    "kutu": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "genislik": {
+          "type": "number"
+        },
+        "yukseklik": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "genislik",
+        "yukseklik"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "surum": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "vaka_kimligi": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S+$"
+    },
+    "kaynaklar": {
+      "type": "object",
+      "properties": {
+        "tiff_dosya_adi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "xlsx_dosya_adi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "tiff_dosya_adi",
+        "xlsx_dosya_adi"
+      ],
+      "additionalProperties": false
+    },
+    "bina": {
+      "type": "object",
+      "properties": {
+        "Ada_No_Tiff": {
+          "type": "object",
+          "description": "Ada_No_Tiff (zorunlu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "integer"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "Parsel_No_Tiff": {
+          "type": "object",
+          "description": "Parsel_No_Tiff (zorunlu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "integer"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "Ada_No_Xlsx": {
+          "type": "object",
+          "description": "Ada_No_Xlsx (zorunlu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "integer"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "Parsel_No_Xlsx": {
+          "type": "object",
+          "description": "Parsel_No_Xlsx (zorunlu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "integer"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "DosyadepoRef_Xlsx": {
+          "type": "object",
+          "description": "DosyadepoRef_Xlsx (zorunlu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "integer"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "Blok_No_Xlsx": {
+          "type": "object",
+          "description": "Blok_No_Xlsx (kosullu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "integer"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "Giris_No_Xlsx": {
+          "type": "object",
+          "description": "Giris_No_Xlsx (kosullu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "integer"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "Bina_Cati_Kotu_Tiff": {
+          "type": "object",
+          "description": "Bina_Cati_Kotu_Tiff (zorunlu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "string"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "Asansor_Sayisi_Tiff": {
+          "type": "object",
+          "description": "Asansor_Sayisi_Tiff (varsayilan_uygulanabilir, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "integer"
+              ]
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        },
+        "Proje_Onay_Tarihi_Xlsx": {
+          "type": "object",
+          "description": "Proje_Onay_Tarihi_Xlsx (zorunlu, Bina)",
+          "properties": {
+            "deger": {
+              "type": [
+                "string"
+              ],
+              "pattern": "^\\d{2}\\.\\d{2}\\.\\d{4}$"
+            },
+            "kaynak": {
+              "type": "string",
+              "enum": [
+                "tiff",
+                "xlsx",
+                "varsayilan",
+                "manuel"
+              ]
+            },
+            "durum": {
+              "type": "string",
+              "enum": [
+                "belirtilmis",
+                "cizimde_belirtilmemis",
+                "bos_izinli",
+                "belirsiz"
+              ]
+            },
+            "guven": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "kutu": {
+              "$ref": "#/$defs/kutu"
+            }
+          },
+          "required": [
+            "deger",
+            "kaynak",
+            "durum"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "Ada_No_Tiff",
+        "Parsel_No_Tiff",
+        "Ada_No_Xlsx",
+        "Parsel_No_Xlsx",
+        "DosyadepoRef_Xlsx",
+        "Bina_Cati_Kotu_Tiff",
+        "Proje_Onay_Tarihi_Xlsx"
+      ],
+      "additionalProperties": false
+    },
+    "katlar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kat_no": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-zÇĞİÖŞÜçğıöşü]+[0-9]*$"
+          },
+          "bagimsiz_bolumler": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bagimsiz_bolum_no": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "odalar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "oda_no": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "Oda_Alani_Tiff": {
+                        "type": "object",
+                        "description": "Oda_Alani_Tiff (zorunlu, Oda)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Oda_Adi_Tiff": {
+                        "type": "object",
+                        "description": "Oda_Adi_Tiff (zorunlu, Oda)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "oda_no",
+                      "Oda_Alani_Tiff",
+                      "Oda_Adi_Tiff"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "pencereler": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "pencere_no": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "Pencere_Tipi_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Tipi_Tiff (kosullu, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Yuksekligi_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Yuksekligi_Tiff (varsayilan_uygulanabilir, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Zeminden_Yukseklik_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Zeminden_Yukseklik_Tiff (varsayilan_uygulanabilir, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Yuksekligi_Banyo_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Yuksekligi_Banyo_Tiff (kosullu, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Zeminden_Yukseklik_Banyo_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Zeminden_Yukseklik_Banyo_Tiff (kosullu, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Yuksekligi_Banyo_Dukkan_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Yuksekligi_Banyo_Dukkan_Tiff (kosullu, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "pencere_no"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "kapilar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kapi_no": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "Kapi_Yuksekligi_Tiff": {
+                        "type": "object",
+                        "description": "Kapi_Yuksekligi_Tiff (varsayilan_uygulanabilir, Kapı)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Kapi_Genisligi_Tiff": {
+                        "type": "object",
+                        "description": "Kapi_Genisligi_Tiff (varsayilan_uygulanabilir, Kapı)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "kapi_no"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "balkonlar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "balkon_no": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "Balkon_M2_Tiff": {
+                        "type": "object",
+                        "description": "Balkon_M2_Tiff (zorunlu, Balkon)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Balkon_Yuksekligi_Tiff": {
+                        "type": "object",
+                        "description": "Balkon_Yuksekligi_Tiff (varsayilan_uygulanabilir, Balkon)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Balkon_Duvar_Kalinligi_Tiff": {
+                        "type": "object",
+                        "description": "Balkon_Duvar_Kalinligi_Tiff (varsayilan_uygulanabilir, Balkon)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "balkon_no",
+                      "Balkon_M2_Tiff"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "Bagimsiz_Bolum_No_Tiff": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_No_Tiff (zorunlu, Bağımsız bölüm)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                },
+                "Bagimsiz_Bolum_No_Xlsx": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_No_Xlsx (zorunlu, Bağımsız bölüm)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                },
+                "Bagimsiz_Bolum_Brut_Alan_Tiff": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_Brut_Alan_Tiff (zorunlu, Bağımsız bölüm)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                },
+                "Bagimsiz_Bolum_Net_Alan_Tiff": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_Net_Alan_Tiff (zorunlu, Bağımsız bölüm)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "bagimsiz_bolum_no",
+                "odalar",
+                "pencereler",
+                "kapilar",
+                "balkonlar",
+                "Bagimsiz_Bolum_No_Tiff",
+                "Bagimsiz_Bolum_No_Xlsx",
+                "Bagimsiz_Bolum_Brut_Alan_Tiff",
+                "Bagimsiz_Bolum_Net_Alan_Tiff"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "ortak_alanlar": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ortak_alan_no": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "pencereler": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "pencere_no": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "Pencere_Tipi_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Tipi_Tiff (kosullu, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Yuksekligi_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Yuksekligi_Tiff (varsayilan_uygulanabilir, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Zeminden_Yukseklik_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Zeminden_Yukseklik_Tiff (varsayilan_uygulanabilir, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Yuksekligi_Banyo_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Yuksekligi_Banyo_Tiff (kosullu, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Zeminden_Yukseklik_Banyo_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Zeminden_Yukseklik_Banyo_Tiff (kosullu, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Pencere_Yuksekligi_Banyo_Dukkan_Tiff": {
+                        "type": "object",
+                        "description": "Pencere_Yuksekligi_Banyo_Dukkan_Tiff (kosullu, Pencere)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "pencere_no"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "kapilar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kapi_no": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "Kapi_Yuksekligi_Tiff": {
+                        "type": "object",
+                        "description": "Kapi_Yuksekligi_Tiff (varsayilan_uygulanabilir, Kapı)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "Kapi_Genisligi_Tiff": {
+                        "type": "object",
+                        "description": "Kapi_Genisligi_Tiff (varsayilan_uygulanabilir, Kapı)",
+                        "properties": {
+                          "deger": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "kaynak": {
+                            "type": "string",
+                            "enum": [
+                              "tiff",
+                              "xlsx",
+                              "varsayilan",
+                              "manuel"
+                            ]
+                          },
+                          "durum": {
+                            "type": "string",
+                            "enum": [
+                              "belirtilmis",
+                              "cizimde_belirtilmemis",
+                              "bos_izinli",
+                              "belirsiz"
+                            ]
+                          },
+                          "guven": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "kutu": {
+                            "$ref": "#/$defs/kutu"
+                          }
+                        },
+                        "required": [
+                          "deger",
+                          "kaynak",
+                          "durum"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "kapi_no"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "Bagimsiz_Bolum_Ortak_Alan_No_Tiff": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_Ortak_Alan_No_Tiff (kosullu, Ortak alan)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                },
+                "Bagimsiz_Bolum_Ortak_Alan_Blok_No_Tiff": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_Ortak_Alan_Blok_No_Tiff (kosullu, Ortak alan)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                },
+                "Bagimsiz_Bolum_Ortak_Alan_Giris_No_Tiff": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_Ortak_Alan_Giris_No_Tiff (kosullu, Ortak alan)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                },
+                "Bagimsiz_Bolum_Ortak_Alan_Brut_Alan_Tiff": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_Ortak_Alan_Brut_Alan_Tiff (kosullu, Ortak alan)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                },
+                "Bagimsiz_Bolum_Ortak_Alan_Net_Alan_Tiff": {
+                  "type": "object",
+                  "description": "Bagimsiz_Bolum_Ortak_Alan_Net_Alan_Tiff (kosullu, Ortak alan)",
+                  "properties": {
+                    "deger": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "kaynak": {
+                      "type": "string",
+                      "enum": [
+                        "tiff",
+                        "xlsx",
+                        "varsayilan",
+                        "manuel"
+                      ]
+                    },
+                    "durum": {
+                      "type": "string",
+                      "enum": [
+                        "belirtilmis",
+                        "cizimde_belirtilmemis",
+                        "bos_izinli",
+                        "belirsiz"
+                      ]
+                    },
+                    "guven": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "kutu": {
+                      "$ref": "#/$defs/kutu"
+                    }
+                  },
+                  "required": [
+                    "deger",
+                    "kaynak",
+                    "durum"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "ortak_alan_no",
+                "pencereler",
+                "kapilar"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "Kat_Tiff": {
+            "type": "object",
+            "description": "Kat_Tiff (zorunlu, Kat)",
+            "properties": {
+              "deger": {
+                "type": [
+                  "string"
+                ]
+              },
+              "kaynak": {
+                "type": "string",
+                "enum": [
+                  "tiff",
+                  "xlsx",
+                  "varsayilan",
+                  "manuel"
+                ]
+              },
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "belirtilmis",
+                  "cizimde_belirtilmemis",
+                  "bos_izinli",
+                  "belirsiz"
+                ]
+              },
+              "guven": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kutu": {
+                "$ref": "#/$defs/kutu"
+              }
+            },
+            "required": [
+              "deger",
+              "kaynak",
+              "durum"
+            ],
+            "additionalProperties": false
+          },
+          "Kat_Xlsx": {
+            "type": "object",
+            "description": "Kat_Xlsx (zorunlu, Kat)",
+            "properties": {
+              "deger": {
+                "type": [
+                  "string"
+                ]
+              },
+              "kaynak": {
+                "type": "string",
+                "enum": [
+                  "tiff",
+                  "xlsx",
+                  "varsayilan",
+                  "manuel"
+                ]
+              },
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "belirtilmis",
+                  "cizimde_belirtilmemis",
+                  "bos_izinli",
+                  "belirsiz"
+                ]
+              },
+              "guven": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kutu": {
+                "$ref": "#/$defs/kutu"
+              }
+            },
+            "required": [
+              "deger",
+              "kaynak",
+              "durum"
+            ],
+            "additionalProperties": false
+          },
+          "Scale_X_Tiff": {
+            "type": "object",
+            "description": "Scale_X_Tiff (zorunlu, Kat)",
+            "properties": {
+              "deger": {
+                "type": [
+                  "string"
+                ]
+              },
+              "kaynak": {
+                "type": "string",
+                "enum": [
+                  "tiff",
+                  "xlsx",
+                  "varsayilan",
+                  "manuel"
+                ]
+              },
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "belirtilmis",
+                  "cizimde_belirtilmemis",
+                  "bos_izinli",
+                  "belirsiz"
+                ]
+              },
+              "guven": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kutu": {
+                "$ref": "#/$defs/kutu"
+              }
+            },
+            "required": [
+              "deger",
+              "kaynak",
+              "durum"
+            ],
+            "additionalProperties": false
+          },
+          "Scale_Y_Tiff": {
+            "type": "object",
+            "description": "Scale_Y_Tiff (zorunlu, Kat)",
+            "properties": {
+              "deger": {
+                "type": [
+                  "string"
+                ]
+              },
+              "kaynak": {
+                "type": "string",
+                "enum": [
+                  "tiff",
+                  "xlsx",
+                  "varsayilan",
+                  "manuel"
+                ]
+              },
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "belirtilmis",
+                  "cizimde_belirtilmemis",
+                  "bos_izinli",
+                  "belirsiz"
+                ]
+              },
+              "guven": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kutu": {
+                "$ref": "#/$defs/kutu"
+              }
+            },
+            "required": [
+              "deger",
+              "kaynak",
+              "durum"
+            ],
+            "additionalProperties": false
+          },
+          "Scale_Y_Olculen_Tiff": {
+            "type": "object",
+            "description": "Scale_Y_Olculen_Tiff (zorunlu, Kat)",
+            "properties": {
+              "deger": {
+                "type": [
+                  "string"
+                ]
+              },
+              "kaynak": {
+                "type": "string",
+                "enum": [
+                  "tiff",
+                  "xlsx",
+                  "varsayilan",
+                  "manuel"
+                ]
+              },
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "belirtilmis",
+                  "cizimde_belirtilmemis",
+                  "bos_izinli",
+                  "belirsiz"
+                ]
+              },
+              "guven": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kutu": {
+                "$ref": "#/$defs/kutu"
+              }
+            },
+            "required": [
+              "deger",
+              "kaynak",
+              "durum"
+            ],
+            "additionalProperties": false
+          },
+          "Kat_No_Tiff": {
+            "type": "object",
+            "description": "Kat_No_Tiff (zorunlu, Kat)",
+            "properties": {
+              "deger": {
+                "type": [
+                  "string"
+                ],
+                "pattern": "^[A-Za-zÇĞİÖŞÜçğıöşü]+[0-9]*$"
+              },
+              "kaynak": {
+                "type": "string",
+                "enum": [
+                  "tiff",
+                  "xlsx",
+                  "varsayilan",
+                  "manuel"
+                ]
+              },
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "belirtilmis",
+                  "cizimde_belirtilmemis",
+                  "bos_izinli",
+                  "belirsiz"
+                ]
+              },
+              "guven": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kutu": {
+                "$ref": "#/$defs/kutu"
+              }
+            },
+            "required": [
+              "deger",
+              "kaynak",
+              "durum"
+            ],
+            "additionalProperties": false
+          },
+          "Kat_Taban_Kotu_Tiff": {
+            "type": "object",
+            "description": "Kat_Taban_Kotu_Tiff (zorunlu, Kat)",
+            "properties": {
+              "deger": {
+                "type": [
+                  "string"
+                ]
+              },
+              "kaynak": {
+                "type": "string",
+                "enum": [
+                  "tiff",
+                  "xlsx",
+                  "varsayilan",
+                  "manuel"
+                ]
+              },
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "belirtilmis",
+                  "cizimde_belirtilmemis",
+                  "bos_izinli",
+                  "belirsiz"
+                ]
+              },
+              "guven": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kutu": {
+                "$ref": "#/$defs/kutu"
+              }
+            },
+            "required": [
+              "deger",
+              "kaynak",
+              "durum"
+            ],
+            "additionalProperties": false
+          },
+          "Kat_Tavan_Kotu_Tiff": {
+            "type": "object",
+            "description": "Kat_Tavan_Kotu_Tiff (zorunlu, Kat)",
+            "properties": {
+              "deger": {
+                "type": [
+                  "string"
+                ]
+              },
+              "kaynak": {
+                "type": "string",
+                "enum": [
+                  "tiff",
+                  "xlsx",
+                  "varsayilan",
+                  "manuel"
+                ]
+              },
+              "durum": {
+                "type": "string",
+                "enum": [
+                  "belirtilmis",
+                  "cizimde_belirtilmemis",
+                  "bos_izinli",
+                  "belirsiz"
+                ]
+              },
+              "guven": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kutu": {
+                "$ref": "#/$defs/kutu"
+              }
+            },
+            "required": [
+              "deger",
+              "kaynak",
+              "durum"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "kat_no",
+          "bagimsiz_bolumler",
+          "ortak_alanlar",
+          "Kat_Tiff",
+          "Kat_Xlsx",
+          "Scale_X_Tiff",
+          "Scale_Y_Tiff",
+          "Scale_Y_Olculen_Tiff",
+          "Kat_No_Tiff",
+          "Kat_Taban_Kotu_Tiff",
+          "Kat_Tavan_Kotu_Tiff"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "surum",
+    "vaka_kimligi",
+    "kaynaklar",
+    "bina",
+    "katlar"
+  ],
+  "additionalProperties": false
+}

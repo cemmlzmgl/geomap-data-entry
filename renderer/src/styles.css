@@ -1,0 +1,445 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #1c2430;
+  background: #f4f6f8;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #c9d2db;
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+button:hover {
+  background: #eef2f6;
+}
+input,
+select {
+  font: inherit;
+  border: 1px solid #c9d2db;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.yukleniyor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+/* -- Case manager -- */
+.vaka-yoneticisi {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 24px;
+}
+.vaka-yoneticisi h1 {
+  margin-bottom: 4px;
+}
+.aciklama {
+  color: #5b6774;
+}
+.calisma-klasoru {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 16px 0;
+  font-size: 13px;
+  color: #5b6774;
+}
+.yeni-vaka form {
+  display: flex;
+  gap: 8px;
+}
+.yeni-vaka input {
+  flex: 1;
+}
+.vaka-listesi ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vaka-satiri {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+}
+.demo-vaka {
+  margin-top: 24px;
+  border-top: 1px solid #dde3e9;
+  padding-top: 16px;
+}
+.hata-satiri {
+  background: #fdecea;
+  color: #92251a;
+  border: 1px solid #f3c1ba;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+/* -- App layout -- */
+.uygulama {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.ust-cubuk {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background: #1c2430;
+  color: white;
+}
+.ust-cubuk-baslik {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kirli-rozet {
+  color: #f5a623;
+}
+.ust-cubuk-eylemler {
+  display: flex;
+  gap: 8px;
+}
+.ust-cubuk-eylemler button {
+  background: #2d3948;
+  color: white;
+  border-color: #3d4b5c;
+}
+.ust-cubuk-eylemler button:hover {
+  background: #3d4b5c;
+}
+
+.govde {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.sol-panel {
+  width: 300px;
+  border-right: 1px solid #dde3e9;
+  overflow-y: auto;
+  background: white;
+  padding: 8px;
+}
+.orta-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sag-panel {
+  width: 440px;
+  border-left: 1px solid #dde3e9;
+  overflow-y: auto;
+  background: white;
+  padding: 12px;
+}
+
+.sekme-cubugu {
+  display: flex;
+  border-bottom: 1px solid #dde3e9;
+  background: white;
+}
+.sekme-cubugu button {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 10px 16px;
+}
+.sekme-cubugu button.aktif {
+  border-bottom-color: #1c2430;
+  font-weight: 600;
+}
+.sekme-icerik {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* -- Tree -- */
+.agac-dugumu {
+  margin-left: 12px;
+}
+.agac-satiri {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+}
+.agac-satiri.secili > .agac-etiket {
+  background: #dbe7f5;
+  font-weight: 600;
+}
+.agac-daraltma {
+  border: none;
+  background: none;
+  padding: 0 4px;
+  width: 18px;
+}
+.agac-etiket {
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex: 1;
+}
+.agac-etiket:hover {
+  background: #eef2f6;
+}
+.agac-sil {
+  border: none;
+  background: none;
+  color: #a33;
+  padding: 0 4px;
+}
+.agac-alt {
+  margin-left: 8px;
+  border-left: 1px dashed #dde3e9;
+  padding-left: 4px;
+}
+.agac-ekle-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 8px 20px;
+}
+.agac-ekle {
+  font-size: 12px;
+  padding: 2px 8px;
+  color: #205598;
+  border-color: #b9cde6;
+}
+.agac-yeni-kat {
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid #dde3e9;
+}
+.agac-yeni-kat input {
+  width: 100%;
+}
+.ipucu {
+  font-size: 11px;
+  color: #8493a3;
+}
+
+/* -- Form panel -- */
+.form-panel h2 {
+  margin-top: 0;
+}
+.kat-kodu-duzenle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.alan-satiri {
+  border: 1px solid #e3e8ee;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.alan-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.alan-etiket {
+  font-weight: 600;
+}
+.alan-kaynak-ipucu {
+  font-weight: 400;
+  color: #8493a3;
+}
+.rozet {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #eef2f6;
+  color: #445;
+}
+.rozet-zorunlu {
+  background: #fdecea;
+  color: #92251a;
+}
+.rozet-kosullu {
+  background: #fff4e0;
+  color: #8a5a00;
+}
+.rozet-varsayilan_uygulanabilir {
+  background: #e6f4ea;
+  color: #1e6b34;
+}
+.rozet-tip {
+  background: #eef1fb;
+  color: #34418f;
+}
+.varsayilan-ipucu,
+.bos-degil-ipucu {
+  font-size: 11px;
+  color: #8493a3;
+}
+.alan-girisleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.alan-girisleri input,
+.alan-girisleri select {
+  min-width: 90px;
+}
+.alan-temizle {
+  color: #a33;
+}
+
+/* -- TIFF viewer -- */
+.tiff-goruntuleyici {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tiff-tuval {
+  flex: 1;
+  background: #2b2b2b;
+}
+.tiff-kontroller {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+}
+.bos-durum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  color: #5b6774;
+}
+.bos-durum-ustte {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(244, 246, 248, 0.95);
+}
+
+/* -- XLSX panel -- */
+.xlsx-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.xlsx-baslik {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #5b6774;
+  border-bottom: 1px solid #dde3e9;
+}
+.xlsx-tablo-sarici {
+  flex: 1;
+  overflow: auto;
+}
+.xlsx-tablo {
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.xlsx-tablo th,
+.xlsx-tablo td {
+  border: 1px solid #e3e8ee;
+  padding: 4px 8px;
+  text-align: left;
+}
+.xlsx-tablo th {
+  background: #eef2f6;
+  position: sticky;
+  top: 0;
+}
+
+/* -- Modal / JSON preview -- */
+.modal-katman {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-kutu {
+  background: white;
+  width: min(900px, 90vw);
+  height: 85vh;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+.modal-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dogrulama-hatalari {
+  background: #fdecea;
+  border: 1px solid #f3c1ba;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+.dogrulama-basarili {
+  background: #e6f4ea;
+  color: #1e6b34;
+  border: 1px solid #b9e0c4;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+.json-onizleme {
+  flex: 1;
+  overflow: auto;
+  background: #1c2430;
+  color: #d6e2ef;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.modal-eylemler {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
